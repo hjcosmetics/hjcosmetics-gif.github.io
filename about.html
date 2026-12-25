@@ -8,8 +8,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Prompt:wght@300;400;500;600&family=Nanum+Myeongjo:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root { 
-            --p-green: #1b4332; 
-            --gold: #c5a059;
+            --p-green: #0f3d2e; 
+            --p-green-deep: #071e16;
+            --xmas-red: #8b1e24;
+            --gold: #d4af37;
+            --gold-light: #f6e27a;
             --off-white: #fdfaf5;
             --font-th: 'Prompt', sans-serif;
             --font-en: 'Inter', sans-serif;
@@ -19,58 +22,268 @@
 
         * { box-sizing: border-box; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; -webkit-user-select: none; user-select: none; }
         
-        body { margin: 0; padding: 0; background-color: var(--off-white); color: #2d3436; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--p-green-deep); 
+            color: #2d3436; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            overflow-x: hidden; 
+        }
+
+        /* --- Snowfall Canvas --- */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1500;
+            pointer-events: none;
+        }
+
+        /* --- Festive Fairy Lights Bar --- */
+        .fairy-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            z-index: 2500;
+            pointer-events: none;
+            display: flex;
+            justify-content: space-around;
+            overflow: hidden;
+        }
+        .fairy-light {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-top: 2px;
+            animation: twinkle 2s infinite alternate ease-in-out;
+        }
+        .fairy-light:nth-child(3n+1) { background: var(--gold-light); box-shadow: 0 0 10px 2px rgba(246, 226, 122, 0.9); animation-delay: 0s; }
+        .fairy-light:nth-child(3n+2) { background: #ff4d4f; box-shadow: 0 0 10px 2px rgba(255, 77, 79, 0.9); animation-delay: 0.7s; }
+        .fairy-light:nth-child(3n)   { background: #ffffff; box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.9); animation-delay: 1.4s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.35; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.25); }
+        }
+
+        /* --- Festive Greeting Ribbon --- */
+        .festive-ribbon {
+            background: linear-gradient(90deg, var(--p-green), var(--xmas-red), var(--p-green));
+            color: var(--gold-light);
+            text-align: center;
+            padding: 8px 12px 6px;
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            font-family: var(--font-head);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.6);
+            position: relative;
+            z-index: 2001;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        }
+        .festive-ribbon i {
+            margin: 0 6px;
+            color: var(--gold);
+        }
 
         #bg-video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0.5; }
-        .bg-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(253,250,245,0.1) 0%, rgba(253,250,245,0.6) 100%); z-index: -1; }
+        .bg-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: radial-gradient(circle at top center, rgba(253, 250, 245, 0.75), rgba(242, 234, 218, 0.85) 55%, rgba(15, 61, 46, 0.3) 100%); 
+            z-index: -1; 
+        }
 
-        nav { background: rgba(255, 255, 255, 0.8); height: 80px; padding: 0 5%; display: flex; align-items: center; position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.3); box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        nav { 
+            background: rgba(255, 255, 255, 0.9); 
+            height: 80px; 
+            padding: 0 5%; 
+            display: flex; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 2000; 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px); 
+            border-bottom: 1.5px solid rgba(212, 175, 55, 0.45); 
+            box-shadow: 0 5px 25px rgba(15, 61, 46, 0.12); 
+        }
         .logo-nav { flex: 1; display: flex; align-items: center; }
         .logo-nav img { height: 45px; }
         .nav-links { flex: 2; display: flex; gap: 30px; justify-content: center; }
         .nav-links a { text-decoration: none; color: var(--p-green); font-family: var(--font-en); font-weight: 600; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s; }
-        .nav-links a.active { color: var(--gold); }
+        .nav-links a:hover { color: var(--xmas-red); }
+        .nav-links a.active { color: var(--xmas-red); border-bottom: 2px solid var(--gold); padding-bottom: 4px; }
         .nav-actions { flex: 1; display: flex; justify-content: flex-end; }
-        .lang-btn { background: var(--p-green); color: white; border: none; padding: 8px 15px; cursor: pointer; font-family: var(--font-en); font-weight: 700; font-size: 0.7rem; border-radius: 2px; }
+        .lang-btn { 
+            background: linear-gradient(135deg, var(--p-green), var(--xmas-red)); 
+            color: white; 
+            border: 1px solid var(--gold); 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            font-family: var(--font-en); 
+            font-weight: 700; 
+            font-size: 0.7rem; 
+            border-radius: 4px; 
+            transition: 0.3s;
+        }
+        .lang-btn:hover { opacity: 0.9; transform: scale(1.05); }
 
-        /* ปรับขนาดตัวอักษรส่วนหัวให้เท่าหน้า Index */
-        .hero-header { text-align: center; padding: 40px 5% 20px; }
-        .hero-header h1 { font-size: 1.5rem; color: var(--p-green); letter-spacing: 4px; margin: 0; font-weight: 700; font-family: var(--font-head); }
+        /* ส่วนหัว */
+        .hero-header { text-align: center; padding: 40px 5% 24px; }
+        .hero-header h1 { 
+            font-size: 1.6rem; 
+            color: var(--p-green); 
+            letter-spacing: 4px; 
+            margin: 0; 
+            font-weight: 700; 
+            font-family: var(--font-head); 
+            text-shadow: 0 2px 6px rgba(255,255,255,0.7);
+        }
+        .hero-holiday-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 5px 18px;
+            border-radius: 30px;
+            background: linear-gradient(90deg, rgba(15, 61, 46, 0.9), rgba(139, 30, 36, 0.9));
+            color: var(--gold-light);
+            font-family: var(--font-head);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
 
-        .main-container { max-width: 1100px; margin: 0 auto; padding: 0 5% 40px; }
+        .main-container { max-width: 1100px; margin: 0 auto; padding: 0 5% 40px; flex: 1; }
 
-        .origin-section { background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); padding: 50px; border-radius: 25px; margin-bottom: 60px; border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+        .origin-section { 
+            background: rgba(255, 255, 255, 0.72); 
+            backdrop-filter: blur(22px); 
+            -webkit-backdrop-filter: blur(22px); 
+            padding: 50px; 
+            border-radius: 25px; 
+            margin-bottom: 60px; 
+            border: 1.5px solid rgba(212, 175, 55, 0.55); 
+            box-shadow: 0 20px 60px rgba(7, 30, 22, 0.12), 0 0 20px rgba(212, 175, 55, 0.15); 
+        }
         .story-flex { display: flex; align-items: center; gap: 50px; }
         .story-img { flex: 0.8; text-align: center; }
-        .story-img img { width: 100%; max-width: 280px; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1)); animation: float 6s ease-in-out infinite; }
+        .story-img img { 
+            width: 100%; 
+            max-width: 280px; 
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)) drop-shadow(0 0 14px rgba(212,175,55,0.3)); 
+            animation: float 6s ease-in-out infinite; 
+        }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 
         .story-text { flex: 1.2; }
-        .story-text h2 { font-size: 1.5rem; color: var(--p-green); margin-bottom: 20px; font-weight: 700; }
+        .story-text h2 { 
+            font-size: 1.5rem; 
+            color: var(--p-green); 
+            margin-bottom: 20px; 
+            font-weight: 700; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .story-text h2::before {
+            content: '\f7cc';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--xmas-red);
+            font-size: 1.1rem;
+        }
         .story-text p { font-size: 0.85rem; line-height: 1.8; color: #333; margin-bottom: 30px; }
 
-        /* ปรับขนาดตัวเลข Milestone */
+        /* Milestone */
         .milestone-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        .milestone-item { padding: 15px 8px; background: rgba(255,255,255,0.4); border-bottom: 3px solid var(--gold); text-align: center; border-radius: 10px; }
+        .milestone-item { 
+            padding: 16px 8px; 
+            background: rgba(255,255,255,0.8); 
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-bottom: 3px solid var(--xmas-red); 
+            text-align: center; 
+            border-radius: 12px; 
+            box-shadow: 0 6px 16px rgba(15, 61, 46, 0.06);
+        }
         .milestone-year { color: var(--p-green); font-family: var(--font-en); font-size: 1.5rem; font-weight: 700; display: block; margin-bottom: 4px; }
-        .milestone-text { font-size: 0.6rem; color: #1b4332; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; }
+        .milestone-text { font-size: 0.6rem; color: var(--p-green); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; }
 
-        /* ปรับขนาดตัวอักษรแบรนด์ */
-        .brand-grid { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 40px; background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 25px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 20px 50px rgba(0,0,0,0.06); }
+        /* Brand Grid */
+        .brand-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            margin-bottom: 40px; 
+            background: rgba(255, 255, 255, 0.78); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            border-radius: 25px; 
+            overflow: hidden; 
+            border: 1.5px solid rgba(212, 175, 55, 0.45); 
+            box-shadow: 0 20px 50px rgba(7, 30, 22, 0.1); 
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .brand-grid:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+            box-shadow: 0 25px 55px rgba(7, 30, 22, 0.16), 0 0 18px rgba(212, 175, 55, 0.28);
+        }
         .brand-image { height: 380px; overflow: hidden; }
         .brand-image img { width: 100%; height: 100%; object-fit: cover; transition: 1.5s ease; filter: brightness(0.95); }
         .brand-grid:hover .brand-image img { transform: scale(1.08); filter: brightness(1); }
         
         .brand-content { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
-        .brand-content span { color: var(--gold); letter-spacing: 2px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
+        .brand-content span { color: var(--xmas-red); letter-spacing: 2px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
         .brand-content h3 { font-size: 1.5rem; margin: 0 0 15px; color: var(--p-green); font-weight: 700; }
-        .brand-content p { line-height: 1.7; color: #444; font-size: 0.85rem; margin-bottom: 25px; }
+        .brand-content p { line-height: 1.7; color: #333; font-size: 0.85rem; margin-bottom: 25px; }
         
-        .btn-visit { align-self: flex-start; text-decoration: none; color: white; background: var(--p-green); padding: 12px 25px; font-size: 0.7rem; letter-spacing: 2px; font-weight: 700; transition: 0.3s; border-radius: 6px; }
-        .btn-visit:hover { background: #143326; transform: translateY(-3px); }
+        .btn-visit { 
+            align-self: flex-start; 
+            text-decoration: none; 
+            color: var(--gold-light); 
+            background: linear-gradient(135deg, var(--p-green), #165540); 
+            border: 1px solid var(--gold);
+            padding: 12px 25px; 
+            font-size: 0.7rem; 
+            letter-spacing: 2px; 
+            font-weight: 700; 
+            transition: 0.3s; 
+            border-radius: 6px; 
+            box-shadow: 0 6px 16px rgba(15, 61, 46, 0.2);
+        }
+        .btn-visit:hover { 
+            background: linear-gradient(135deg, var(--xmas-red), #a8252c); 
+            color: #fff;
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 22px rgba(139, 30, 36, 0.3);
+        }
 
-        footer { padding: 40px 0; text-align: center; background: transparent; }
-        .copy { font-size: 0.65rem; letter-spacing: 2px; color: #7f8c8d; font-family: var(--font-en); }
+        /* Footer (Festive Luxury) */
+        footer { 
+            padding: 25px 20px 35px; 
+            text-align: center; 
+            background: linear-gradient(180deg, rgba(15, 61, 46, 0.92), rgba(7, 30, 22, 0.98)); 
+            border-top: 2px solid var(--gold);
+            position: relative;
+            z-index: 10;
+        }
+        .footer-holiday-note {
+            font-family: var(--font-head);
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+        .copy { font-size: 0.65rem; letter-spacing: 2px; color: #c8d6d0; font-family: var(--font-en); }
 
         @media (max-width: 768px) {
             nav { padding: 0 3%; height: 70px; }
@@ -80,18 +293,29 @@
             .lang-btn { padding: 5px 8px; font-size: 0.6rem; }
             .origin-section { padding: 30px 20px; }
             .story-flex { flex-direction: column; text-align: center; gap: 30px; }
-            .story-text h2 { font-size: 1.3rem; }
+            .story-text h2 { justify-content: center; font-size: 1.3rem; }
             .story-text p { font-size: 0.8rem; }
             .milestone-container { grid-template-columns: 1fr; }
             .brand-grid { grid-template-columns: 1fr; }
             .brand-image { height: 250px; }
             .brand-content { padding: 30px; }
             .brand-content h3 { font-size: 1.3rem; }
-            .hero-header h1 { font-size: 1.2rem; }
+            .hero-header h1 { font-size: 1.3rem; }
         }
     </style>
 </head>
 <body oncontextmenu="return false;">
+
+<!-- Snowfall Effect Layer -->
+<canvas id="snowCanvas"></canvas>
+
+<!-- Decorative Fairy Lights -->
+<div class="fairy-lights" id="fairyLights"></div>
+
+<!-- Top Festive Ribbon -->
+<div class="festive-ribbon">
+    <i class="fa-solid fa-snowflake"></i> MERRY CHRISTMAS &amp; HAPPY NEW YEAR 2027 <i class="fa-solid fa-star"></i>
+</div>
 
 <video autoplay muted loop playsinline id="bg-video"><source src="วิดีโอทำเว็บไซต์.mp4" type="video/mp4"></video>
 <div class="bg-overlay"></div>
@@ -110,6 +334,9 @@
 
 <header class="hero-header">
     <h1 id="hero-title">Our Heritage</h1>
+    <div class="hero-holiday-badge">
+        <i class="fa-solid fa-holly-berry"></i> SEASON'S GREETINGS 2027 <i class="fa-solid fa-holly-berry"></i>
+    </div>
 </header>
 
 <div class="main-container">
@@ -169,10 +396,78 @@
 </div>
 
 <footer>
+    <p class="footer-holiday-note"><i class="fa-solid fa-star"></i> Wishing You a Sparkling Christmas &amp; Prosperous 2027 <i class="fa-solid fa-star"></i></p>
     <div class="copy">© 2024 HJ COSMETICS GLOBAL. ALL RIGHTS RESERVED.</div>
 </footer>
 
 <script>
+    /* --- Fairy Lights Generator --- */
+    function createFairyLights() {
+        const bar = document.getElementById('fairyLights');
+        if (!bar) return;
+        const count = Math.floor(window.innerWidth / 45);
+        for (let i = 0; i < count; i++) {
+            const bulb = document.createElement('div');
+            bulb.className = 'fairy-light';
+            bulb.style.animationDuration = (Math.random() * 1.2 + 1.2) + 's';
+            bar.appendChild(bulb);
+        }
+    }
+    createFairyLights();
+
+    /* --- Elegant Snowfall Canvas --- */
+    (function initSnow() {
+        const canvas = document.getElementById('snowCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        const flakes = [];
+        const flakeCount = 55;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        for (let i = 0; i < flakeCount; i++) {
+            flakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.8 + 1.2,
+                speedY: Math.random() * 0.9 + 0.35,
+                speedX: Math.random() * 0.4 - 0.2,
+                opacity: Math.random() * 0.6 + 0.25,
+                isGold: Math.random() < 0.18
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            flakes.forEach(f => {
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = f.isGold
+                    ? `rgba(212, 175, 55, ${f.opacity})`
+                    : `rgba(255, 255, 255, ${f.opacity})`;
+                ctx.fill();
+
+                f.y += f.speedY;
+                f.x += f.speedX + Math.sin(f.y * 0.01) * 0.3;
+
+                if (f.y > height + 10) {
+                    f.y = -10;
+                    f.x = Math.random() * width;
+                }
+                if (f.x > width + 10) f.x = -10;
+                if (f.x < -10) f.x = width + 10;
+            });
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+    })();
+
     const languages = ['th', 'en', 'kr'];
     let currentLang = localStorage.getItem('selectedLang') || 'th'; 
 
