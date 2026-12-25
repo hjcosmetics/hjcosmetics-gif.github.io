@@ -9,47 +9,195 @@
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Prompt:wght@300;400;500;600&family=Inter:wght@400;600;700&family=Nanum+Myeongjo:wght@400;700&display=swap');
 
         :root { 
-            --p-green: #1b4332; --gold: #c5a059; --off-white: #fdfaf5; --border-color: #e0e0e0;
-            --font-th: 'Prompt', sans-serif; --font-en: 'Inter', sans-serif; --font-head: 'Cinzel', serif; --font-kr: 'Nanum Myeongjo', serif;
+            --p-green: #0f3d2e; 
+            --p-green-deep: #071e16;
+            --xmas-red: #8b1e24;
+            --gold: #d4af37; 
+            --gold-light: #f6e27a;
+            --off-white: #fdfaf5; 
+            --border-color: rgba(212, 175, 55, 0.35);
+            --font-th: 'Prompt', sans-serif; 
+            --font-en: 'Inter', sans-serif; 
+            --font-head: 'Cinzel', serif; 
+            --font-kr: 'Nanum Myeongjo', serif;
         }
 
         /* 🛡️ Security & Global UI */
         * { box-sizing: border-box; -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; }
         img { -webkit-touch-callout: none; pointer-events: none; }
-        body { margin: 0; padding: 0; background-color: var(--off-white); color: #2d3436; min-height: 100vh; transition: font-family 0.3s ease; }
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--p-green-deep); 
+            color: #2d3436; 
+            min-height: 100vh; 
+            transition: font-family 0.3s ease; 
+            overflow-x: hidden;
+        }
+
+        /* --- Snowfall Canvas --- */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1500;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        /* --- Minimal Snow Toggle Button --- */
+        .snow-toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2600;
+            background: rgba(15, 61, 46, 0.9);
+            color: var(--gold-light);
+            border: 1.5px solid var(--gold);
+            padding: 10px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-family: var(--font-th);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            backdrop-filter: blur(8px);
+            transition: 0.3s;
+            pointer-events: auto;
+        }
+        .snow-toggle-btn:hover {
+            background: var(--xmas-red);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* --- Festive Fairy Lights Bar --- */
+        .fairy-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            z-index: 2500;
+            pointer-events: none;
+            display: flex;
+            justify-content: space-around;
+            overflow: hidden;
+        }
+        .fairy-light {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-top: 2px;
+            animation: twinkle 2s infinite alternate ease-in-out;
+        }
+        .fairy-light:nth-child(3n+1) { background: var(--gold-light); box-shadow: 0 0 10px 2px rgba(246, 226, 122, 0.9); animation-delay: 0s; }
+        .fairy-light:nth-child(3n+2) { background: #ff4d4f; box-shadow: 0 0 10px 2px rgba(255, 77, 79, 0.9); animation-delay: 0.7s; }
+        .fairy-light:nth-child(3n)   { background: #ffffff; box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.9); animation-delay: 1.4s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.35; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.25); }
+        }
+
+        /* --- Festive Greeting Ribbon --- */
+        .festive-ribbon {
+            background: linear-gradient(90deg, var(--p-green), var(--xmas-red), var(--p-green));
+            color: var(--gold-light);
+            text-align: center;
+            padding: 8px 12px 6px;
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            font-family: var(--font-head);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.6);
+            position: relative;
+            z-index: 2001;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        }
+        .festive-ribbon i { margin: 0 6px; color: var(--gold); }
 
         #bg-video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0.5; }
-        .bg-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(253,250,245,0.1) 0%, rgba(253,250,245,0.6) 100%); z-index: -1; }
+        .bg-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: radial-gradient(circle at top center, rgba(253, 250, 245, 0.75), rgba(242, 234, 218, 0.85) 55%, rgba(15, 61, 46, 0.3) 100%); 
+            z-index: -1; 
+        }
 
-        nav { background: rgba(255, 255, 255, 0.8); height: 80px; padding: 0 8%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.3); }
+        nav { 
+            background: rgba(255, 255, 255, 0.9); 
+            height: 80px; 
+            padding: 0 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 2000; 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px); 
+            border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 5px 25px rgba(15, 61, 46, 0.12);
+        }
         .logo-nav img { height: 45px; pointer-events: auto; }
         .nav-links { display: flex; gap: 25px; }
-        .nav-links a { text-decoration: none; color: var(--p-green); font-weight: 600; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; font-family: var(--font-en); pointer-events: auto; }
-        .lang-btn { background: var(--p-green); color: white; border: none; padding: 8px 15px; cursor: pointer; font-weight: 700; font-size: 0.7rem; border-radius: 2px; pointer-events: auto; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--p-green); 
+            font-weight: 600; 
+            font-size: 0.7rem; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            font-family: var(--font-en); 
+            pointer-events: auto; 
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--xmas-red); }
+        .lang-btn { 
+            background: linear-gradient(135deg, var(--p-green), var(--xmas-red)); 
+            color: white; 
+            border: 1px solid var(--gold); 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            font-weight: 700; 
+            font-size: 0.7rem; 
+            border-radius: 4px; 
+            pointer-events: auto; 
+            transition: 0.3s;
+        }
+        .lang-btn:hover { opacity: 0.9; transform: scale(1.05); }
 
         .container { max-width: 1200px; margin: 30px auto 80px; padding: 0 5%; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: start; }
 
-        /* 🆕 Image Display */
+        /* 🆕 Image Display (Holiday Glassmorphism) */
         .img-display { 
-            background: rgba(255, 255, 255, 0.3); 
+            background: rgba(255, 255, 255, 0.75); 
             padding: 40px 30px; 
             border-radius: 25px; 
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.08); 
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: 0 20px 60px rgba(7, 30, 22, 0.14), 0 0 20px rgba(212, 175, 55, 0.18); 
             position: sticky; 
             top: 100px; 
             display: flex;
             flex-direction: column;
             align-items: center;
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
         }
         .img-display img { 
             width: 90%; 
             max-width: 450px;
             height: auto; 
             margin-bottom: 25px; 
-            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.12));
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.14));
         }
 
         /* 🚨 ป้าย FLASH SALE */
@@ -57,14 +205,15 @@
             position: absolute;
             top: 25px;
             right: 25px;
-            background: #ff4757;
-            color: white;
+            background: linear-gradient(135deg, var(--xmas-red), #b5242b);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
             font-family: var(--font-en);
             font-weight: 800;
             font-size: 0.85rem;
             padding: 8px 15px;
             border-radius: 30px;
-            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            box-shadow: 0 5px 15px rgba(139, 30, 36, 0.45);
             letter-spacing: 1px;
             animation: pulse 1.5s infinite;
             display: none;
@@ -75,7 +224,7 @@
             50% { transform: scale(1.05); }
             100% { transform: scale(1); }
         }
-        .price-on-sale { color: #ff4757 !important; }
+        .price-on-sale { color: var(--xmas-red) !important; }
 
         /* 🆕 Slogan */
         .p-slogan { 
@@ -88,56 +237,86 @@
             letter-spacing: -0.01em;
         }
         .p-slogan::after {
-            content: ""; display: block; width: 40px; height: 3px; background: var(--gold); margin: 15px auto 0; border-radius: 10px;
+            content: ""; display: block; width: 45px; height: 3px; background: linear-gradient(90deg, var(--p-green), var(--gold), var(--xmas-red)); margin: 15px auto 0; border-radius: 10px;
         }
 
-        .brand-label { color: var(--gold); letter-spacing: 4px; font-weight: 700; font-family: var(--font-head); font-size: 0.75rem; margin: 0; }
+        .p-info {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 15px 45px rgba(7, 30, 22, 0.08);
+        }
+
+        .brand-label { color: var(--xmas-red); letter-spacing: 4px; font-weight: 700; font-family: var(--font-head); font-size: 0.75rem; margin: 0; }
         h1 { font-family: var(--font-head); font-size: 1.6rem; color: var(--p-green); margin: 12px 0; line-height: 1.2; }
         .price-tag { font-size: 1.8rem; font-weight: 700; color: var(--p-green); margin-bottom: 25px; font-family: var(--font-en); transition: 0.3s; }
-        .price-tag .old { font-size: 1rem; color: #b2bec3; text-decoration: line-through; margin-left: 10px; font-weight: 300; }
+        .price-tag .old { font-size: 1rem; color: #95a5a6; text-decoration: line-through; margin-left: 10px; font-weight: 300; }
 
         .license-box { border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 15px 0; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; }
-        .fda-text h4 { margin: 0; font-size: 0.55rem; color: #95a5a6; letter-spacing: 1px; }
-        .fda-text p { margin: 3px 0 0; font-weight: 700; font-size: 0.85rem; color: #444; }
-        .btn-cert { color: var(--gold); text-decoration: none; font-size: 0.65rem; font-weight: 800; border: 1.5px solid var(--gold); padding: 5px 12px; border-radius: 4px; pointer-events: auto; transition: 0.3s; }
+        .fda-text h4 { margin: 0; font-size: 0.55rem; color: #7f8c8d; letter-spacing: 1px; }
+        .fda-text p { margin: 3px 0 0; font-weight: 700; font-size: 0.85rem; color: var(--p-green); }
+        .btn-cert { color: var(--xmas-red); text-decoration: none; font-size: 0.65rem; font-weight: 800; border: 1.5px solid var(--gold); padding: 5px 12px; border-radius: 4px; pointer-events: auto; transition: 0.3s; background: rgba(255,255,255,0.6); }
         .btn-cert:hover { background: var(--gold); color: white; }
 
         .desc-section { margin-bottom: 25px; }
-        .desc-section h3 { font-family: var(--font-head); font-size: 0.75rem; color: var(--p-green); margin-bottom: 10px; letter-spacing: 1px; border-left: 4px solid var(--gold); padding-left: 12px; }
-        .desc-section p { font-size: 0.85rem; line-height: 1.7; color: #444; margin: 0; white-space: pre-line; user-select: text; }
+        .desc-section h3 { font-family: var(--font-head); font-size: 0.75rem; color: var(--p-green); margin-bottom: 10px; letter-spacing: 1px; border-left: 4px solid var(--xmas-red); padding-left: 12px; }
+        .desc-section p { font-size: 0.85rem; line-height: 1.7; color: #333; margin: 0; white-space: pre-line; user-select: text; }
 
-        /* 🆕 สไตล์ฟอร์มระบบรีวิวเพิ่มเติมเพื่อให้เข้ากับดีไซน์ดั้งเดิม */
-        .review-form-box { background: rgba(255, 255, 255, 0.4); padding: 15px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.05); margin-bottom: 15px; pointer-events: auto; }
+        /* 🆕 สไตล์ฟอร์มระบบรีวิวเพิ่มเติมเพื่อให้เข้ากับดีไซน์เทศกาล */
+        .review-form-box { background: rgba(255, 255, 255, 0.7); padding: 15px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.4); margin-bottom: 15px; pointer-events: auto; }
         .review-form-group { display: flex; gap: 10px; margin-bottom: 8px; }
-        .review-form-box input, .review-form-box select, .review-form-box textarea { background: rgba(255,255,255,0.8); border: 1px solid var(--border-color); padding: 8px 12px; font-size: 0.8rem; border-radius: 6px; font-family: inherit; outline: none; color: #333; -webkit-user-select: text; user-select: text; }
+        .review-form-box input, .review-form-box select, .review-form-box textarea { background: rgba(255,255,255,0.95); border: 1px solid var(--border-color); padding: 8px 12px; font-size: 0.8rem; border-radius: 6px; font-family: inherit; outline: none; color: #333; -webkit-user-select: text; user-select: text; }
         .review-form-box input { flex: 2; }
-        .review-form-box select { flex: 1; color: #f1c40f; font-weight: bold; }
+        .review-form-box select { flex: 1; color: #d4af37; font-weight: bold; }
         .review-form-box textarea { width: 100%; height: 60px; resize: none; margin-bottom: 8px; }
-        .btn-submit-review { width: 100%; background: var(--p-green); color: white; border: none; padding: 10px; font-weight: 700; font-size: 0.75rem; letter-spacing: 1px; border-radius: 6px; cursor: pointer; transition: 0.3s; }
-        .btn-submit-review:hover { background: #122d22; }
+        .btn-submit-review { width: 100%; background: linear-gradient(135deg, var(--p-green), #165540); color: var(--gold-light); border: 1px solid var(--gold); padding: 10px; font-weight: 700; font-size: 0.75rem; letter-spacing: 1px; border-radius: 6px; cursor: pointer; transition: 0.3s; }
+        .btn-submit-review:hover { background: linear-gradient(135deg, var(--xmas-red), #a8252c); color: #fff; }
 
-        .review-box { background: rgba(255, 255, 255, 0.5); padding: 20px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.05); margin-top: 15px; }
-        .review-item { border-bottom: 1px solid rgba(0,0,0,0.05); padding: 12px 0; }
+        .review-box { background: rgba(255, 255, 255, 0.75); padding: 20px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.3); margin-top: 15px; }
+        .review-item { border-bottom: 1px solid rgba(0,0,0,0.06); padding: 12px 0; }
         .review-item:last-child { border: none; }
-        .stars { color: #f1c40f; font-size: 0.7rem; margin-bottom: 6px; }
+        .stars { color: var(--gold); font-size: 0.7rem; margin-bottom: 6px; }
         .review-text { font-size: 0.85rem; color: #333; font-weight: 500; }
-        .reviewer { display: block; font-size: 0.65rem; color: #95a5a6; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+        .reviewer { display: block; font-size: 0.65rem; color: #7f8c8d; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
 
-        .btn-action { display: flex; align-items: center; justify-content: center; gap: 8px; background: #06C755; color: white; padding: 16px; text-decoration: none; font-weight: 700; font-size: 0.85rem; margin-top: 25px; border-radius: 8px; pointer-events: auto; transition: 0.3s; }
-        .btn-action:hover { background: #05b34c; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(6,199,85,0.2); }
+        .btn-action { display: flex; align-items: center; justify-content: center; gap: 8px; background: #06C755; color: white; padding: 16px; text-decoration: none; font-weight: 700; font-size: 0.85rem; margin-top: 25px; border-radius: 8px; pointer-events: auto; transition: 0.3s; box-shadow: 0 6px 18px rgba(6,199,85,0.2); }
+        .btn-action:hover { background: #05b34c; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(6,199,85,0.3); }
         .market-links { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 12px; }
         .m-btn { padding: 12px; border-radius: 6px; text-align: center; color: white; font-weight: 700; font-size: 0.65rem; text-decoration: none; pointer-events: auto; transition: 0.3s; }
+        .m-btn:hover { transform: translateY(-2px); opacity: 0.92; }
 
         .product-nav-container { display: flex; justify-content: space-between; margin-bottom: 25px; gap: 12px; }
-        .nav-p-btn { flex: 1; padding: 12px; border: 1.5px solid var(--p-green); color: var(--p-green); cursor: pointer; font-size: 0.65rem; font-weight: 700; text-align: center; transition: 0.3s; background: transparent; border-radius: 4px; }
+        .nav-p-btn { flex: 1; padding: 12px; border: 1.5px solid var(--p-green); color: var(--p-green); cursor: pointer; font-size: 0.65rem; font-weight: 700; text-align: center; transition: 0.3s; background: rgba(255,255,255,0.6); border-radius: 6px; pointer-events: auto; }
+        .nav-p-btn:hover { background: var(--p-green); color: var(--gold-light); border-color: var(--gold); }
 
-        .back-to-home { display: inline-flex; align-items: center; gap: 8px; color: var(--p-green); text-decoration: none; font-size: 0.75rem; font-weight: 700; margin-bottom: 30px; letter-spacing: 1px; }
+        .back-to-home { display: inline-flex; align-items: center; gap: 8px; color: var(--p-green); text-decoration: none; font-size: 0.75rem; font-weight: 700; margin-bottom: 24px; letter-spacing: 1px; cursor: pointer; pointer-events: auto; transition: color 0.3s; }
+        .back-to-home:hover { color: var(--xmas-red); }
 
-        footer { background: #1a1a1a; color: #7f8c8d; padding: 40px 5%; text-align: center; font-size: 0.7rem; border-top: 1px solid #333; }
+        footer { 
+            background: linear-gradient(180deg, rgba(15, 61, 46, 0.92), rgba(7, 30, 22, 0.98)); 
+            color: #c8d6d0; 
+            padding: 25px 5% 35px; 
+            text-align: center; 
+            font-size: 0.7rem; 
+            border-top: 2px solid var(--gold); 
+            position: relative;
+            z-index: 10;
+        }
+        .footer-holiday-note {
+            font-family: var(--font-head);
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+            margin: 0 0 10px;
+        }
 
         @media (max-width: 1000px) { 
             .container { grid-template-columns: 1fr; gap: 25px; } 
             .img-display { position: static; padding: 30px 20px; } 
+            .p-info { padding: 24px 18px; }
             .p-slogan { font-size: 1rem; }
             h1 { font-size: 1.4rem; }
             .price-tag { font-size: 1.6rem; }
@@ -145,6 +324,22 @@
     </style>
 </head>
 <body oncontextmenu="return false;">
+
+<!-- Snowfall Effect Layer -->
+<canvas id="snowCanvas"></canvas>
+
+<!-- Minimal Snow Toggle Button -->
+<button class="snow-toggle-btn" id="snowToggleBtn" onclick="toggleSnow()">
+    <i class="fa-solid fa-snowflake"></i> <span id="snowToggleText">ปิดหิมะ</span>
+</button>
+
+<!-- Decorative Fairy Lights -->
+<div class="fairy-lights" id="fairyLights"></div>
+
+<!-- Top Festive Ribbon -->
+<div class="festive-ribbon">
+    <i class="fa-solid fa-snowflake"></i> MERRY CHRISTMAS &amp; HAPPY NEW YEAR 2027 <i class="fa-solid fa-star"></i>
+</div>
 
 <video autoplay muted loop playsinline id="bg-video"><source src="วิดีโอทำเว็บไซต์.mp4" type="video/mp4"></video>
 <div class="bg-overlay"></div>
@@ -214,9 +409,90 @@
     </div>
 </div>
 
-<footer>&copy; 2024 HJ COSMETICS GLOBAL. ALL RIGHTS RESERVED.</footer>
+<footer>
+    <p class="footer-holiday-note"><i class="fa-solid fa-star"></i> Wishing You a Sparkling Christmas &amp; Prosperous 2027 <i class="fa-solid fa-star"></i></p>
+    &copy; 2024 HJ COSMETICS GLOBAL. ALL RIGHTS RESERVED.
+</footer>
 
 <script>
+    /* --- Fairy Lights Generator --- */
+    function createFairyLights() {
+        const bar = document.getElementById('fairyLights');
+        if (!bar) return;
+        const count = Math.floor(window.innerWidth / 45);
+        for (let i = 0; i < count; i++) {
+            const bulb = document.createElement('div');
+            bulb.className = 'fairy-light';
+            bulb.style.animationDuration = (Math.random() * 1.2 + 1.2) + 's';
+            bar.appendChild(bulb);
+        }
+    }
+    createFairyLights();
+
+    /* --- Elegant Snowfall Canvas + Toggle --- */
+    let snowEnabled = true;
+    function toggleSnow() {
+        snowEnabled = !snowEnabled;
+        const canvas = document.getElementById('snowCanvas');
+        const label = document.getElementById('snowToggleText');
+        if (canvas) canvas.style.opacity = snowEnabled ? '1' : '0';
+        if (label) label.textContent = snowEnabled ? 'ปิดหิมะ' : 'เปิดหิมะ';
+    }
+
+    (function initSnow() {
+        const canvas = document.getElementById('snowCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        const flakes = [];
+        const flakeCount = 55;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        for (let i = 0; i < flakeCount; i++) {
+            flakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.8 + 1.2,
+                speedY: Math.random() * 0.9 + 0.35,
+                speedX: Math.random() * 0.4 - 0.2,
+                opacity: Math.random() * 0.6 + 0.25,
+                isGold: Math.random() < 0.18
+            });
+        }
+
+        function drawSnow() {
+            if (snowEnabled) {
+                ctx.clearRect(0, 0, width, height);
+                flakes.forEach(f => {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = f.isGold
+                        ? `rgba(212, 175, 55, ${f.opacity})`
+                        : `rgba(255, 255, 255, ${f.opacity})`;
+                    ctx.fill();
+
+                    f.y += f.speedY;
+                    f.x += f.speedX + Math.sin(f.y * 0.01) * 0.3;
+
+                    if (f.y > height + 10) {
+                        f.y = -10;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 10) f.x = -10;
+                    if (f.x < -10) f.x = width + 10;
+                });
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+    })();
+
     document.addEventListener('contextmenu', e => e.preventDefault());
     document.onkeydown = e => { if(e.keyCode == 123 || (e.ctrlKey && [85,83,67].includes(e.keyCode))) return false; };
 
@@ -386,28 +662,28 @@
             text: textInput.value.trim()
         };
 
-        // บันทึกลง LocalStorage ตาม ID สินค้าปัจจุบัน
-        const customReviews = JSON.parse(localStorage.getItem(`reviews_prod_${currentId}`)) || [];
-        customReviews.push(newReview);
-        localStorage.setItem(`reviews_prod_${currentId}`, JSON.stringify(customReviews));
+        if (!newReview.name || !newReview.text) return;
 
-        // เคลียร์ค่าในฟอร์ม
+        const key = `reviews_prod_${currentId}`;
+        const existing = JSON.parse(localStorage.getItem(key)) || [];
+        existing.push(newReview);
+        localStorage.setItem(key, JSON.stringify(existing));
+
         nameInput.value = '';
         textInput.value = '';
         ratingInput.value = '5';
 
-        // รี Render หน้าจอรีวิวทันที
-        const p = products[currentId] || products[1];
-        renderReviews(p);
+        renderReviews(products[currentId] || products[1]);
     }
 
     function changeLang() {
-        const flow = { th: 'en', en: 'kr', kr: 'th' };
-        lang = flow[lang];
+        const order = ['th', 'en', 'kr'];
+        lang = order[(order.indexOf(lang) + 1) % order.length];
         localStorage.setItem('selectedLang', lang);
         render();
     }
+
     render();
 </script>
 </body>
-</html>ห
+</html>
